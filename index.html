@@ -924,6 +924,20 @@
       color: var(--ink);
     }
 
+    .pg-card.wide-span {
+      grid-column: span 2;
+    }
+    .pg-card.wide-span img {
+      aspect-ratio: 16 / 10;
+      object-position: center 65%;
+    }
+    .pg-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
     .lightbox {
       position: fixed;
       inset: 0;
@@ -1083,6 +1097,7 @@
         <a href="#quotes">Цитаты</a>
         <a href="#jokes">Приколы</a>
         <a href="#letter">Письмо</a>
+        <a href="#album">Альбом</a>
       </nav>
       <button class="print-btn" onclick="window.print()">Сохранить PDF</button>
     </div>
@@ -1184,6 +1199,7 @@
               <li><a href="#quotes"><span class="toc-name">VI. Антология цитат 2026</span><span class="toc-pg">14</span></a></li>
               <li><a href="#jokes"><span class="toc-name">VII. Юмор и любимые приколы</span><span class="toc-pg">16</span></a></li>
               <li><a href="#letter"><span class="toc-name">VIII. Письмо на последней полосе</span><span class="toc-pg">18</span></a></li>
+              <li><a href="#album"><span class="toc-name">IX. Большой фотоальбом 2026</span><span class="toc-pg">20</span></a></li>
             </ul>
           </aside>
         </div>
@@ -1816,6 +1832,108 @@
             <p>Пусть в 2027 году будет ещё больше тихих счастливых воскресений, путешествий, уютных палаток, смешных историй от Лёвы — и всё та же нежность в каждом сообщении.</p>
           </div>
           <div class="letter-sign">С любовью, ваш 2026-й ♡</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== IX. GRAND FINALE PHOTO ALBUM ==================== -->
+  <div class="band-blush">
+    <section class="spread reveal" id="album">
+      <div class="container">
+        <div class="ghost-num">2026</div>
+        <div class="section-kicker">
+          <span>Финальный фотоальбом · 12 тёплых кадров на память</span>
+          <span class="page-num">Стр. 20</span>
+        </div>
+
+        <h2 class="editorial-title">Ещё <em>мгновения</em> нашего года</h2>
+        <p class="lead">От зимнего леса вдвоём и хоккея до Лёвиного вернисажа, затопленного садика и «работы в тихий час» — нажми на любой кадр, чтобы рассмотреть поближе.</p>
+
+        <div class="photo-gallery">
+          <figure class="pg-card wide-span" onclick="openLB('assets/photo9.jpg')">
+            <img src="assets/photo9.jpg" alt="В зимнем лесу вдвоём" />
+            <div class="pg-date">9 февраля 2026 · Кадр года</div>
+            <figcaption class="pg-cap">«Ты — лучший!!!!!»</figcaption>
+            <div class="pg-sub">Тот самый зимний сосновый лес, где мы просто вдвоём.</div>
+          </figure>
+
+          <figure class="pg-card" onclick="openLB('assets/photo10.jpg')">
+            <img src="assets/photo10.jpg" alt="Работаю в саду" />
+            <div class="pg-date">30 сентября 2026</div>
+            <figcaption class="pg-cap">«Работаю)))»</figcaption>
+            <div class="pg-sub">Офис года: ноутбук и тихий час в детском саду 😂</div>
+          </figure>
+
+          <figure class="pg-card" onclick="openLB('assets/photo11.jpg')">
+            <img src="assets/photo11.jpg" alt="Лёва на велосипеде" />
+            <div class="pg-date">Осень 2026</div>
+            <figcaption class="pg-cap">Главный гонщик года</figcaption>
+            <div class="pg-sub">Жёлтый шлем, велик и самая счастливая улыбка!</div>
+          </figure>
+
+          <figure class="pg-card" onclick="openLB('assets/photo12.jpg')">
+            <img src="assets/photo12.jpg" alt="Детское фото Эрички 1997" />
+            <div class="pg-date">28 апреля 2026 · Из архива 1997</div>
+            <figcaption class="pg-cap">«Просто обожаю))) лучшая роль)»</figcaption>
+            <div class="pg-sub">Самая артистичная звёздочка ещё с 97-го года.</div>
+          </figure>
+
+          <figure class="pg-card" onclick="openLB('assets/photo13.jpg')">
+            <img src="assets/photo13.jpg" alt="Большая семья" />
+            <div class="pg-date">28 марта 2026</div>
+            <figcaption class="pg-cap">Все свои за одним столом</figcaption>
+            <div class="pg-sub">Тёплые семейные посиделки, которые запоминаются надолго.</div>
+          </figure>
+
+          <figure class="pg-card" onclick="openLB('assets/photo14.jpg')">
+            <img src="assets/photo14.jpg" alt="Бабушка и Лёва в Александрии" />
+            <div class="pg-date">16 мая 2026</div>
+            <figcaption class="pg-cap">«Мы новое место открыли — Александрия»</figcaption>
+            <div class="pg-sub">Весенняя прогулка с бабушкой и счастливым Лёвой.</div>
+          </figure>
+
+          <figure class="pg-card" onclick="openLB('assets/photo15.jpg')">
+            <img src="assets/photo15.jpg" alt="Хоккей СКА" />
+            <div class="pg-date">18 февраля 2026</div>
+            <figcaption class="pg-cap">«Очень скучаю! Лёву нужно в наушниках»</figcaption>
+            <div class="pg-sub">Большой хоккей и мысли о доме даже на трибуне.</div>
+          </figure>
+
+          <figure class="pg-card" onclick="openLB('assets/photo16.jpg')">
+            <img src="assets/photo16.jpg" alt="Ленивец в зоопарке" />
+            <div class="pg-date">5 марта 2026</div>
+            <figcaption class="pg-cap">«Я обалдела! За 2 раза не видела))»</figcaption>
+            <div class="pg-sub">Настроение «воскресенье» в одном кадре.</div>
+          </figure>
+
+          <figure class="pg-card" onclick="openLB('assets/photo17.jpg')">
+            <img src="assets/photo17.jpg" alt="Выбор отеля в Египет" />
+            <div class="pg-date">7 июля 2026</div>
+            <figcaption class="pg-cap">«Чем я занимаюсь)»</figcaption>
+            <div class="pg-sub">Мечты о море, солнце и отелях Шарм-эль-Шейха.</div>
+          </figure>
+
+          <figure class="pg-card" onclick="openLB('assets/photo18.jpg')">
+            <img src="assets/photo18.jpg" alt="Наш вернисаж" />
+            <div class="pg-date">14 октября 2026</div>
+            <figcaption class="pg-cap">«Лёвусечкина с небом 360))»</figcaption>
+            <div class="pg-sub">Самый яркий подсолнух на детсадовском вернисаже!</div>
+          </figure>
+
+          <figure class="pg-card" onclick="openLB('assets/photo19.jpg')">
+            <img src="assets/photo19.jpg" alt="Порванный кроссовок" />
+            <div class="pg-date">29 сентября 2026</div>
+            <figcaption class="pg-cap">«Даже не знаю, надо ли это стирать)»</figcaption>
+            <div class="pg-sub">Кроссовки с естественной вентиляцией 😂</div>
+          </figure>
+
+          <figure class="pg-card wide-span" onclick="openLB('assets/photo20.jpg')">
+            <img src="assets/photo20.jpg" alt="Садик поплыл" />
+            <div class="pg-date">22 декабря 2026 · Питерская зима</div>
+            <figcaption class="pg-cap">«Садик поплыл 😂»</figcaption>
+            <div class="pg-sub">Настоящий декабрь в Петербурге — когда вместо снега целое море.</div>
+          </figure>
         </div>
       </div>
     </section>
