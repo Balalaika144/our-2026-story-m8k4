@@ -883,6 +883,99 @@
       font-weight: 600;
     }
 
+    /* ================= PHOTO CHRONICLE & LIGHTBOX ================= */
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .pg-card {
+      background: var(--white);
+      border: 1px solid rgba(184, 32, 59, 0.14);
+      padding: 10px 10px 16px;
+      box-shadow: 0 12px 30px rgba(184, 32, 59, 0.06);
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .pg-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 44px rgba(184, 32, 59, 0.13);
+    }
+    .pg-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 11px;
+      background: var(--blush);
+    }
+    .pg-date {
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .pg-cap {
+      font-family: var(--serif);
+      font-size: 1.06rem;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      background: rgba(42, 29, 33, 0.9);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 6px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .heart-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 250;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: linear-gradient(135deg, #B8203B, #E04862);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(184, 32, 59, 0.35);
+      transition: transform 0.15s;
+    }
+    .heart-fab:active { transform: scale(0.88); }
+    .fly-heart {
+      position: fixed;
+      right: 36px;
+      bottom: 72px;
+      font-size: 22px;
+      pointer-events: none;
+      z-index: 300;
+      animation: floatHeart 1.5s ease-out forwards;
+    }
+    @keyframes floatHeart {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(var(--dx), -240px) scale(1.4); }
+    }
+
     /* ================= FINAL LETTER (SOFT CHAMPAGNE) ================= */
     .letter-paper {
       max-width: 780px;
@@ -955,7 +1048,7 @@
       .hero-word-list { border-left: none; border-top: 1px solid rgba(255,255,255,0.22); padding-left: 0; padding-top: 24px; }
       .lexicon-grid { grid-template-columns: repeat(2, 1fr); }
       .days-grid { grid-template-columns: 1fr; }
-      .media-grid { grid-template-columns: repeat(2, 1fr); }
+      .media-grid, .photo-gallery { grid-template-columns: repeat(2, 1fr); }
       .awards-grid { grid-template-columns: 1fr; }
       .quotes-masonry, .jokes-grid { grid-template-columns: 1fr; }
       .quote-card.featured { grid-column: span 1; padding: 32px 24px; }
@@ -969,7 +1062,7 @@
     }
 
     @media print {
-      .topbar, .progress-bar { display: none !important; }
+      .topbar, .progress-bar, .heart-fab, .lightbox { display: none !important; }
       .reveal { opacity: 1 !important; transform: none !important; }
       section.spread, .cover-band { break-inside: avoid-page; padding: 32px 0; }
     }
@@ -982,10 +1075,10 @@
     <div class="topbar-inner">
       <a href="#cover" class="topbar-brand">L'HISTOIRE <span>· 2026</span></a>
       <nav class="topbar-nav">
+        <a href="#photos">Фото</a>
         <a href="#numbers">Цифры</a>
         <a href="#lexicon">Словарь любви</a>
         <a href="#rhythm">Ритм года</a>
-        <a href="#media">Форматы</a>
         <a href="#awards">Премия</a>
         <a href="#quotes">Цитаты</a>
         <a href="#jokes">Приколы</a>
@@ -1001,7 +1094,7 @@
       <div class="cover-frame reveal">
         <div class="cover-meta">
           <span>Специальный коллекционный выпуск · № 01</span>
-          <span>1 января — 23 декабря 2026</span>
+          <span>1 января — 25 декабря 2026</span>
           <span>Тираж: 1 экз. · Для двоих</span>
         </div>
 
@@ -1029,7 +1122,7 @@
             <div class="names">Эричка <span class="amp">&amp;</span> Саша</div>
             <div class="cover-headline">«Мне не хватит времени всего мира, чтобы насладиться тобой»</div>
             <div class="cover-divider"></div>
-            <div class="cover-stats-mini">7 519 сообщений · 42 177 слов · 832 ❤️</div>
+            <div class="cover-stats-mini">7 610 сообщений в 2026 · 22 332 за 6 лет · 832 ❤️</div>
           </div>
 
           <div class="cover-side">
@@ -1082,6 +1175,7 @@
           <aside class="toc-box">
             <h3>Содержание номера</h3>
             <ul class="toc-list">
+              <li><a href="#photos"><span class="toc-name">0. Фотохроника 2026 · Живые кадры</span><span class="toc-pg">03</span></a></li>
               <li><a href="#numbers"><span class="toc-name">I. Год в главных цифрах</span><span class="toc-pg">04</span></a></li>
               <li><a href="#lexicon"><span class="toc-name">II. Словарь нашей любви</span><span class="toc-pg">06</span></a></li>
               <li><a href="#rhythm"><span class="toc-name">III. Ритм года, часов и главных дней</span><span class="toc-pg">08</span></a></li>
@@ -1092,6 +1186,72 @@
               <li><a href="#letter"><span class="toc-name">VIII. Письмо на последней полосе</span><span class="toc-pg">18</span></a></li>
             </ul>
           </aside>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== 0. PHOTO CHRONICLE 2026 ==================== -->
+  <div class="band-champagne">
+    <section class="spread reveal" id="photos">
+      <div class="container">
+        <div class="ghost-num">♥</div>
+        <div class="section-kicker">
+          <span>Фотохроника 2026 · Нажми на фото, чтобы увеличить</span>
+          <span class="page-num">Стр. 03</span>
+        </div>
+
+        <h2 class="editorial-title">Наши <em>живые кадры</em></h2>
+        <p class="lead">Настоящие фотографии из нашей переписки за 2026 год — от Петергофа и «двух тюленей» до наглой чайки и письма Деду Морозу от Лёвы.</p>
+
+        <div class="photo-gallery">
+          <figure class="pg-card" onclick="openLB('assets/photo1.jpg')">
+            <img src="assets/photo1.jpg" alt="Эричка и Лёва у фонтана" />
+            <div class="pg-date">17 мая 2026</div>
+            <figcaption class="pg-cap">«Люблю и жду завтра ❤️»</figcaption>
+          </figure>
+
+          <figure class="pg-card" onclick="openLB('assets/photo2.jpg')">
+            <img src="assets/photo2.jpg" alt="Два тюленя" />
+            <div class="pg-date">5 февраля 2026</div>
+            <figcaption class="pg-cap">«Это мы с тобой!))»</figcaption>
+          </figure>
+
+          <figure class="pg-card" onclick="openLB('assets/photo3.jpg')">
+            <img src="assets/photo3.jpg" alt="Объятия в саду" />
+            <div class="pg-date">12 октября 2026</div>
+            <figcaption class="pg-cap">«В Лёву влюбляются по очереди малыши)))»</figcaption>
+          </figure>
+
+          <figure class="pg-card" onclick="openLB('assets/photo4.jpg')">
+            <img src="assets/photo4.jpg" alt="Ливень и наггетсы" />
+            <div class="pg-date">17 декабря 2026</div>
+            <figcaption class="pg-cap">«Ливень без зонта и падающие наггетсы 😂»</figcaption>
+          </figure>
+
+          <figure class="pg-card" onclick="openLB('assets/photo5.jpg')">
+            <img src="assets/photo5.jpg" alt="Наглая чайка" />
+            <div class="pg-date">24 августа 2026</div>
+            <figcaption class="pg-cap">«Очень наглая чайка за бортом! Стучит и кричит»</figcaption>
+          </figure>
+
+          <figure class="pg-card" onclick="openLB('assets/photo6.jpg')">
+            <img src="assets/photo6.jpg" alt="Письмо Деду Морозу от Лёвы" />
+            <div class="pg-date">15 декабря 2026</div>
+            <figcaption class="pg-cap">Письмо Деду Морозу от Лёвы (с ананасом!)</figcaption>
+          </figure>
+
+          <figure class="pg-card" onclick="openLB('assets/photo7.jpg')">
+            <img src="assets/photo7.jpg" alt="Ретро фото Эрички" />
+            <div class="pg-date">28 апреля 2026</div>
+            <figcaption class="pg-cap">«И у меня отрезали прошлое 😂»</figcaption>
+          </figure>
+
+          <figure class="pg-card" onclick="openLB('assets/photo8.jpg')">
+            <img src="assets/photo8.jpg" alt="Домашний кинотеатр" />
+            <div class="pg-date">12 февраля 2026</div>
+            <figcaption class="pg-cap">«Если мы не пошли в кино — кино пришло к нам»</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -1112,9 +1272,9 @@
 
         <div class="stats-grid">
           <div class="stat-cell">
-            <div class="stat-num">7 519</div>
-            <div class="stat-label">Сообщений за год</div>
-            <div class="stat-note">В среднем по 24 сообщения в каждый активный день.</div>
+            <div class="stat-num">7 610</div>
+            <div class="stat-label">Сообщений за 2026</div>
+            <div class="stat-note">А за 6 лет вместе (2021–2026) — уже 22 332 сообщения!</div>
           </div>
           <div class="stat-cell accent-top">
             <div class="stat-num accent">42 177</div>
@@ -1605,6 +1765,38 @@
             </div>
             <div class="joke-meta">Саша · 11 августа · 00:44 ночи</div>
           </article>
+
+          <article class="joke-card">
+            <div>
+              <div class="joke-tag">🌧️ Приключение под дождём</div>
+              <div class="joke-text">«На улице ливень, мы без зонта пешком от сада до Ростикса и с падающими наггетсами в Чебурашку 😂»</div>
+            </div>
+            <div class="joke-meta">Эричка · 17 декабря 2026</div>
+          </article>
+
+          <article class="joke-card">
+            <div>
+              <div class="joke-tag">🕊️ Соседка по окну</div>
+              <div class="joke-text">«У меня ужин почти как дома и очень наглая чайка за бортом! Стучит и даже кричит»</div>
+            </div>
+            <div class="joke-meta">Эричка · 24 августа 2026</div>
+          </article>
+
+          <article class="joke-card">
+            <div>
+              <div class="joke-tag">🦭 Портрет пары</div>
+              <div class="joke-text">«Это мы с тобой!))» — фото двух абсолютно счастливых спящих тюленей на камне</div>
+            </div>
+            <div class="joke-meta">Саша · 5 февраля 2026</div>
+          </article>
+
+          <article class="joke-card">
+            <div>
+              <div class="joke-tag">🤖 Про нейросети</div>
+              <div class="joke-text">«Скажешь, что ИИ не меняет фото? 😂😂»</div>
+            </div>
+            <div class="joke-meta">Эричка · 30 ноября 2026 · 23:42</div>
+          </article>
         </div>
       </div>
     </section>
@@ -1630,10 +1822,33 @@
   </div>
 
   <footer class="colophon">
-    L'HISTOIRE · Спецвыпуск для Эрички и Саши · Все цифры рассчитаны по реальному архиву Telegram (01.01.2026 — 23.12.2026)
+    L'HISTOIRE · Спецвыпуск для Эрички и Саши · Все цифры рассчитаны по реальному архиву Telegram (01.01.2026 — 25.12.2026)
   </footer>
 
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lbImg" src="" alt="Фото" />
+  </div>
+
+  <button class="heart-fab" id="heartFab" title="Отправить сердечко">❤️</button>
+
   <script>
+    function openLB(src) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    const hEmojis = ['❤️','🥰','✨','💘','🌹'];
+    document.getElementById('heartFab').onclick = () => {
+      for (let i = 0; i < 5; i++) {
+        const el = document.createElement('div');
+        el.className = 'fly-heart';
+        el.textContent = hEmojis[Math.floor(Math.random() * hEmojis.length)];
+        el.style.setProperty('--dx', (Math.random() * 120 - 80) + 'px');
+        el.style.animationDelay = (i * 0.06) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1700);
+      }
+    };
     const months = [
       { label: 'Янв', val: 422 }, { label: 'Фев', val: 719 }, { label: 'Мар', val: 714 },
       { label: 'Апр', val: 546 }, { label: 'Май', val: 478 }, { label: 'Июн', val: 373 },
